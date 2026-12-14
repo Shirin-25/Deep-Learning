@@ -1,0 +1,21 @@
+import nltk
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+
+nltk.download("stopwords")
+nltk.download("punkt")
+nltk.download("punkt_tab")
+
+text = "This is a simple example showing how stop word removal works."
+
+tokens = word_tokenize(text.lower())
+
+stop_words = set(stopwords.words("english"))
+
+filtered_tokens = [
+    word for word in tokens
+    if word not in stop_words
+]
+
+print("Original tokens:", tokens)
+print("Filtered tokens:", filtered_tokens)
