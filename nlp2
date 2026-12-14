@@ -1,0 +1,14 @@
+!pip install pyspellchecker
+
+from spellchecker import SpellChecker
+
+spell = SpellChecker()
+
+
+misspelled = spell.unknown(["cmputr", "watr", "study", "wrte"])
+
+for word in misspelled:
+
+    print(spell.correction(word))
+
+    print(spell.candidates(word))
