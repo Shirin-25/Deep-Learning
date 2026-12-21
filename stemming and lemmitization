@@ -1,0 +1,28 @@
+import nltk
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+
+# Download dependencies if not loaded
+nltk.download('wordnet', quiet=True)
+
+stemmer = PorterStemmer()
+lemmatizer = WordNetLemmatizer()
+
+# Sample words to highlight differences
+comparison_words = ["studies", "studying", "corpora", "better", "was"]
+
+print(f"{'Word':<12} | {'Stemming (Porter)':<20} | {'Lemmatization (WordNet)':<25} | {'Lemmatization with POS':<25}")
+print("-" * 90)
+
+for w in comparison_words:
+    stem = stemmer.stem(w)
+    lemma_noun = lemmatizer.lemmatize(w, pos='n')
+    
+    # Handle POS tags individually for demonstration
+    if w == "better":
+        lemma_pos = lemmatizer.lemmatize(w, pos='a') # adjective
+    elif w == "was":
+        lemma_pos = lemmatizer.lemmatize(w, pos='v') # verb
+    else:
+        lemma_pos = lemmatizer.lemmatize(w, pos='v')
+        
+    print(f"{w:<12} | {stem:<20} | {lemma_noun:<25} | {lemma_pos:<25}")
