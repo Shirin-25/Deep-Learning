@@ -1,0 +1,111 @@
+
+# ==========================================
+# TEXT DATA PREPROCESSING AND DATA CLEANING
+# ==========================================
+
+# STEP 1: Install required libraries
+!pip install nltk -q
+
+# STEP 2: Import libraries
+import re
+import string
+import nltk
+
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+
+# Download required NLTK datasets
+nltk.download('punkt')
+nltk.download('punkt_tab')
+nltk.download('stopwords')
+nltk.download('wordnet')
+nltk.download('omw-1.4')
+
+# STEP 3: Take input text
+text = """
+HELLO!!! My Name is SHIRIN.
+I LOVE Python Programming @2026.
+Data CLEANING is VERY IMPORTANT!!!
+Welcome_to the WORLD of AI & Machine Learning.
+This is an EXAMPLE of Text Preprocessing #123.
+"""
+
+print("========== ORIGINAL TEXT ==========")
+print(text)
+
+# STEP 4: Convert text into lowercase
+lower_text = text.lower()
+
+print("\n========== LOWERCASE TEXT ==========")
+print(lower_text)
+
+# STEP 5: Remove punctuation
+no_punctuation = lower_text.translate(
+    str.maketrans('', '', string.punctuation)
+)
+
+print("\n========== AFTER PUNCTUATION REMOVAL ==========")
+print(no_punctuation)
+
+# STEP 6: Remove special characters and numbers
+clean_text = re.sub(r'[^a-zA-Z\s]', '', no_punctuation)
+
+print("\n========== AFTER SPECIAL CHARACTER REMOVAL ==========")
+print(clean_text)
+
+# STEP 7: Remove extra spaces
+clean_text = re.sub(r'\s+', ' ', clean_text).strip()
+
+print("\n========== AFTER SPACE CLEANING ==========")
+print(clean_text)
+
+# STEP 8: Tokenization
+tokens = word_tokenize(clean_text)
+
+print("\n========== TOKENIZED TEXT ==========")
+print(tokens)
+
+# STEP 9: Remove stopwords
+stop_words = set(stopwords.words('english'))
+
+filtered_words = [
+    word for word in tokens
+    if word not in stop_words
+]
+
+print("\n========== AFTER STOPWORD REMOVAL ==========")
+print(filtered_words)
+
+# STEP 10: Stemming
+stemmer = PorterStemmer()
+
+stemmed_words = [
+    stemmer.stem(word) for word in filtered_words
+]
+
+print("\n========== AFTER STEMMING ==========")
+print(stemmed_words)
+
+# STEP 11: Lemmatization
+lemmatizer = WordNetLemmatizer()
+
+lemmatized_words = [
+    lemmatizer.lemmatize(word) for word in filtered_words
+]
+
+print("\n========== AFTER LEMMATIZATION ==========")
+print(lemmatized_words)
+
+# STEP 12: Final cleaned text
+final_text = ' '.join(lemmatized_words)
+
+print("\n========== FINAL CLEANED TEXT ==========")
+print(final_text)
+
+# STEP 13: Before and After Comparison
+print("\n========== COMPARISON ==========")
+print("Original Text:", text)
+print("Cleaned Text :", final_text)
+
+print("\nText preprocessing completed successfully!")
